@@ -1,0 +1,23 @@
+From 4b6f4ad81fb8d7b166343d48a872ddf9a92c3e1d Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Wed, 20 May 2026 16:45:00 +0000
+Subject: [PATCH] fix: keep bool add_arg as overload
+
+---
+ src/common/command_line.h | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/src/common/command_line.h b/src/common/command_line.h
+index d80a1b0df..fbd6549af 100644
+--- a/src/common/command_line.h
++++ b/src/common/command_line.h
+@@ -207,8 +207,7 @@ namespace command_line
+     description.add_options()(arg.name, make_semantic(arg, def), arg.description);
+   }
+ 
+-  template<>
+-  inline void add_arg(boost::program_options::options_description& description, const arg_descriptor<bool, false>& arg, bool unique)
++  inline void add_arg(boost::program_options::options_description& description, const arg_descriptor<bool, false>& arg, bool unique = true)
+   {
+     if (0 != description.find_nothrow(arg.name, false))
+     {

@@ -61,6 +61,11 @@ const EMBEDDED_PATCHES: &[EmbeddedPatch] = &[
         "patches/0004-fix-___isPlatformVersionAtLeast.patch"
     ),
     embedded_patch!(
+        "0005-fix-add_arg-bool-overload-clang.patch",
+        "Keeps add_arg(bool) as an overload to avoid duplicate mangled definitions on newer Clang",
+        "patches/0005-fix-add_arg-bool-overload-clang.patch"
+    ),
+    embedded_patch!(
         "0002-store-crash-fix",
         "Fixes corrupted wallet cache when storing while refreshing",
         "patches/0002-store-crash-fix.patch"
